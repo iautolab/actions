@@ -1,0 +1,38 @@
+name: 'Setup Infisical Secrets'
+description: >-
+  Exchange a GitHub Actions OIDC JWT for a temporary Infisical access token,
+  fetch one or more secret paths concurrently with optional whitelisting,
+  renaming, and optional-path semantics, mask all values, and export to GITHUB_ENV.
+
+inputs:
+  identity-id:
+    description: 'Infisical OIDC machine identity ID (non-secret)'
+    required: true
+  project-slug:
+    description: 'Infisical project slug (not UUID)'
+    required: true
+  env-slug:
+    description: 'Infisical environment slug'
+    required: false
+    default: 'dev'
+  domain:
+    description: 'Infisical API domain'
+    required: false
+    default: 'https://app.infisical.com'
+  oidc-audience:
+    description: >-
+      GitHub OIDC token audience claim (must match the Infisical machine identity).
+      Defaults to "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY_OWNER}".
+    required: false
+    default: ''
+  fetch:
+    description: >-
+      Multiline fetch specification (blank lines and # comments ignored):
+        /path/to/folder
+        /path/to/folder : KEY1, KEY2 -> ALIAS
+        ?/optional/path : OPTIONAL_KEY
+    required: true
+
+runs:
+  using: 'node24'
+  main: 'fetch.mjs'
