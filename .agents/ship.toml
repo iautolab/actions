@@ -1,0 +1,31 @@
+# iautolab/actions repository harness config (consumed by iautolab-agents plugin & iautolab-ship).
+
+[tiers]
+l3 = [
+  "infisical-secrets/action.yml",
+  "infisical-secrets/fetch.mjs",
+  ".github/workflows/actionlint.yml",
+]
+l1 = [
+  "README.md",
+  "LICENSE",
+  ".agents/**",
+  "**/*.test.mjs",
+]
+
+[gates.actions]
+match = ["infisical-secrets/**"]
+commands = [
+  ["node", "--check", "infisical-secrets/fetch.mjs"],
+  ["node", "--test", "infisical-secrets/fetch.test.mjs"],
+]
+
+[hooks]
+force_ask_patterns = []
+force_ask_stack_dirs = []
+verify_paths = ["infisical-secrets/"]
+verify_commands = [
+  "node --test",
+  "actionlint",
+  "iautolab-ship run",
+]
