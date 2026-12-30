@@ -1,16 +1,9 @@
 # iautolab/actions repository harness config (consumed by iautolab-agents plugin & iautolab-ship).
 
-[tiers]
-l3 = [
+[guard]
+paths = [
   "infisical-secrets/action.yml",
   "infisical-secrets/fetch.mjs",
-  ".github/workflows/actionlint.yml",
-]
-l1 = [
-  "README.md",
-  "LICENSE",
-  ".agents/**",
-  "**/*.test.mjs",
 ]
 
 [gates.actions]
